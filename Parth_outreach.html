@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parth Patel , Outreach Playbook | Ark Abroad</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#090B0F;--bg2:#0F1218;--bg3:#151820;--surface:#1A1D26;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.04);
+  --violet:#7C6FE8;--violet-soft:rgba(124,111,232,0.12);--violet-mid:rgba(124,111,232,0.25);
+  --cream:#EDE9E3;--cream2:rgba(237,233,227,0.65);--cream3:rgba(237,233,227,0.35);--cream4:rgba(237,233,227,0.1);
+  --teal:#3DB89A;--teal-soft:rgba(61,184,154,0.1);
+  --amber:#D4973F;--red:#E05252;--green:#4ADE80;--green-soft:rgba(74,222,128,0.08);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Syne',system-ui,sans-serif;--mono:'DM Mono',monospace;
+}
+html,body{height:100%;overflow:hidden;}
+body{display:flex;flex-direction:column;font-family:var(--sans);background:var(--bg);color:var(--cream);font-size:13px;line-height:1.6;}
+.topbar{flex-shrink:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border);background:var(--bg2);}
+.topbar-brand{font-family:var(--serif);font-size:22px;color:var(--cream);}
+.topbar-center{display:flex;align-items:center;gap:12px;}
+.client-name{font-size:13px;font-weight:600;color:var(--cream);}
+.client-role{font-family:var(--mono);font-size:10px;color:var(--cream3);letter-spacing:0.04em;}
+.topbar-status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:0.05em;}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(61,184,154,0.5)}50%{box-shadow:0 0 0 5px rgba(61,184,154,0)}}
+.tabs{flex-shrink:0;height:44px;display:flex;align-items:stretch;border-bottom:1px solid var(--border);background:var(--bg2);padding:0 16px;}
+.tab{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--cream3);display:flex;align-items:center;gap:7px;padding:0 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;}
+.tab:hover{color:var(--cream2);}
+.tab.active{color:var(--violet);border-bottom-color:var(--violet);}
+.badge{font-family:var(--mono);font-size:8px;background:var(--cream4);color:var(--cream3);border-radius:100px;padding:2px 7px;}
+.tab.active .badge{background:var(--violet-soft);color:var(--violet);}
+.main{flex:1;min-height:0;display:flex;overflow:hidden;}
+.panel{display:none;flex:1;overflow:hidden;}
+.panel.active{display:flex;}
+.co-sidebar{width:220px;flex-shrink:0;border-right:1px solid var(--border);overflow-y:auto;background:var(--bg2);}
+.sidebar-section-label{font-family:var(--mono);font-size:7px;letter-spacing:0.18em;text-transform:uppercase;color:var(--cream3);padding:14px 14px 6px;}
+.sidebar-featured{padding:12px 14px;border-left:3px solid var(--violet);background:var(--violet-soft);cursor:pointer;transition:background 0.15s;margin-bottom:4px;}
+.sidebar-featured:hover,.sidebar-featured.active{background:rgba(124,111,232,0.22);}
+.sidebar-featured-eyebrow{font-family:var(--mono);font-size:8px;color:var(--violet);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+.sidebar-featured-name{font-size:12px;font-weight:700;color:var(--cream);margin-bottom:2px;}
+.sidebar-featured-sub{font-size:10.5px;color:var(--cream3);}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-left:3px solid transparent;transition:all 0.12s;}
+.sidebar-item:hover{background:var(--surface);}
+.sidebar-item.active{background:var(--surface);}
+.sidebar-idx{font-family:var(--mono);font-size:9px;color:var(--cream3);min-width:18px;}
+.sidebar-item-name{font-size:11.5px;font-weight:600;color:var(--cream2);}
+.sidebar-item-sec{font-size:10px;color:var(--cream3);margin-top:1px;}
+.co-detail-pane{flex:1;overflow-y:auto;background:var(--bg);}
+.co-detail-view{display:none;}
+.co-detail-view.active{display:block;}
+.detail-inner{padding:40px 48px 60px;max-width:680px;}
+.detail-eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px;}
+.detail-name{font-family:var(--serif);font-size:48px;line-height:1.0;color:var(--cream);margin-bottom:8px;}
+.detail-sector{font-family:var(--mono);font-size:9px;color:var(--cream3);letter-spacing:0.06em;margin-bottom:8px;}
+.detail-hr{height:1px;background:var(--border);margin:20px 0;}
+.detail-nums{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.num-pill{font-family:var(--mono);font-size:10px;padding:5px 12px;border-radius:100px;background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet-mid);}
+.detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;}
+.detail-col-label{font-family:var(--mono);font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream3);margin-bottom:10px;}
+.detail-title-item{font-size:12.5px;color:var(--teal);padding:4px 0;}
+.detail-tmpl-letter{font-family:var(--serif);font-size:52px;color:var(--cream4);line-height:1;margin-bottom:4px;}
+.detail-tmpl-name{font-family:var(--mono);font-size:9px;color:var(--cream3);letter-spacing:0.08em;}
+.detail-context{background:var(--bg2);border-radius:0 6px 6px 6px;padding:20px 24px;}
+.detail-context-label{font-family:var(--mono);font-size:7.5px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+.detail-context-body{font-family:var(--serif);font-size:17px;font-weight:300;color:var(--cream);line-height:1.65;font-style:italic;}
+#panel-scripts{flex-direction:column;overflow:hidden;}
+.scripts-head{flex-shrink:0;padding:24px 32px 0;border-bottom:1px solid var(--border);background:var(--bg2);}
+.scripts-head-title{font-family:var(--serif);font-size:26px;color:var(--cream);margin-bottom:4px;}
+.scripts-head-sub{font-size:11px;color:var(--cream3);margin-bottom:16px;}
+.tmpl-choices{display:flex;gap:0;}
+.tmpl-choice{flex:1;padding:12px 16px;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;transition:all 0.15s;}
+.tmpl-choice:not(:first-child){border-left:none;}
+.tmpl-choice.active{background:var(--violet-soft);border-color:var(--violet);}
+.tmpl-choice-letter{font-family:var(--serif);font-size:22px;font-weight:300;color:var(--cream4);margin-bottom:4px;}
+.tmpl-choice.active .tmpl-choice-letter{color:var(--violet);}
+.tmpl-choice-name{font-family:var(--mono);font-size:9px;color:var(--cream3);letter-spacing:0.08em;text-transform:uppercase;}
+.tmpl-choice-for{font-size:8px;color:var(--cream3);margin-top:2px;font-family:var(--sans);font-weight:400;}
+.scripts-body{flex:1;min-height:0;overflow-y:auto;}
+.conn-note-strip{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 24px;border-left:3px solid var(--violet);background:var(--surface);margin:20px 32px 0;border-radius:0 6px 6px 0;}
+.conn-note-left{flex:1;}
+.conn-note-label{font-family:var(--mono);font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--violet);margin-bottom:6px;}
+.conn-note-chars{font-family:var(--mono);font-size:9px;color:var(--cream3);margin-bottom:8px;}
+.conn-note-text{font-size:12.5px;color:var(--cream2);line-height:1.7;}
+.tmpl-panel{display:none;margin:20px 32px 48px;}
+.tmpl-panel.active{display:block;}
+.tmpl-panel-head{background:var(--bg3);border-radius:6px 6px 0 0;padding:14px 20px;border:1px solid var(--border);border-bottom:none;display:flex;justify-content:space-between;align-items:center;}
+.tmpl-panel-label{font-family:var(--mono);font-size:9px;color:var(--violet);letter-spacing:0.1em;text-transform:uppercase;}
+.tmpl-panel-for{font-size:11px;color:var(--cream3);}
+.tmpl-panel-body{background:var(--surface);border:1px solid var(--border);border-top:none;padding:20px 24px;font-size:13px;color:var(--cream2);line-height:1.85;white-space:pre-wrap;}
+.tmpl-panel-footer{background:var(--bg3);border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+.tmpl-wc{font-family:var(--mono);font-size:9px;color:var(--cream3);}
+#panel-replies{flex-direction:column;overflow:hidden;}
+.replies-scroll{flex:1;min-height:0;overflow-y:auto;padding:28px 32px 48px;}
+.reply-card{flex-shrink:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.reply-card+.reply-card{margin-top:12px;}
+.reply-head{background:var(--bg3);padding:12px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);}
+.reply-num{font-family:var(--mono);font-size:9px;color:var(--violet);letter-spacing:0.1em;}
+.reply-situation{font-size:13px;font-weight:600;color:var(--cream);}
+.reply-body{padding:16px 20px;font-size:13px;color:var(--cream2);line-height:1.85;white-space:pre-wrap;}
+.reply-footer{flex-shrink:0;border-top:1px solid var(--border);padding:10px 20px;display:flex;justify-content:flex-end;background:var(--bg3);}
+#panel-warmup{flex:1;min-height:0;overflow-y:auto;padding:28px 32px 48px;}
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.warmup-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.warmup-card-head{background:var(--bg3);padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.warmup-card-title{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream);}
+.warmup-card-body{padding:18px 20px;}
+.warmup-dot-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:12.5px;color:var(--cream2);border-bottom:1px solid var(--border2);line-height:1.5;}
+.warmup-dot-item:last-child{border-bottom:none;}
+.warmup-dot{width:5px;height:5px;border-radius:50%;background:var(--violet);flex-shrink:0;margin-top:6px;}
+.kw-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border2);}
+.kw-row:last-child{border-bottom:none;}
+.kw-text{font-family:var(--mono);font-size:10.5px;color:var(--cream2);}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.compare-col-label{font-family:var(--mono);font-size:8px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;}
+.compare-good{border-left:3px solid var(--teal);padding:10px 14px;background:var(--teal-soft);border-radius:0 5px 5px 0;font-size:12px;color:var(--cream2);line-height:1.6;}
+.compare-bad{border-left:3px solid var(--red);padding:10px 14px;background:rgba(224,82,82,0.07);border-radius:0 5px 5px 0;font-size:12px;color:var(--cream2);line-height:1.6;}
+.ai-prompt-block{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:16px;font-family:var(--mono);font-size:10.5px;color:var(--cream2);line-height:1.75;margin-top:12px;}
+.copy-btn{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet-mid);padding:7px 16px;border-radius:3px;cursor:pointer;transition:all 0.15s;white-space:nowrap;}
+.copy-btn:hover{background:var(--violet);color:white;border-color:var(--violet);}
+.copy-btn.copied{background:var(--green-soft);color:var(--green);border-color:rgba(74,222,128,0.25);}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-brand">Ark<span style="color:var(--violet)">.</span></div>
+  <div class="topbar-center">
+    <span class="client-name">Parth Patel</span>
+    <span class="client-role">Civil Engineer · Draftsperson · Adelaide</span>
+  </div>
+  <div class="topbar-status">
+    <span class="pulse-dot"></span>
+    <span>485 Visa &middot; Full Work Rights &middot; Available Now</span>
+  </div>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('companies',this)">Companies <span class="badge">16</span></div>
+  <div class="tab" onclick="switchTab('scripts',this)">Scripts <span class="badge">3</span></div>
+  <div class="tab" onclick="switchTab('replies',this)">Replies <span class="badge">3</span></div>
+  <div class="tab" onclick="switchTab('warmup',this)">Warm Up <span class="badge">4</span></div>
+</div>
+<div class="main">
+
+  <div id="panel-companies" class="panel active">
+    <div class="co-sidebar">
+      <div class="sidebar-section-label">Priority First</div>
+      <div class="sidebar-featured active" id="sb-kimberley" onclick="showCompany('kimberley')">
+        <div class="sidebar-featured-eyebrow">Warm Contact &middot; Priority 1</div>
+        <div class="sidebar-featured-name">Kimberley Kampers</div>
+        <div class="sidebar-featured-sub">Former Australian Employer &middot; Ballina, NSW</div>
+      </div>
+      <div class="sidebar-section-label">Tier 1</div>
+      <div class="sidebar-item" id="sb-ghd" onclick="showCompany('ghd')">
+  <span class="sidebar-idx" style="color:var(--violet)">01</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">GHD</div>
+    <div class="sidebar-item-sec">Civil & Infrastructure Consultancy</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-wsp" onclick="showCompany('wsp')">
+  <span class="sidebar-idx" style="color:var(--violet)">02</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">WSP Australia</div>
+    <div class="sidebar-item-sec">Engineering & Advisory</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-aurecon" onclick="showCompany('aurecon')">
+  <span class="sidebar-idx" style="color:var(--violet)">03</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Aurecon</div>
+    <div class="sidebar-item-sec">Engineering Consultancy</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-tonkin" onclick="showCompany('tonkin')">
+  <span class="sidebar-idx" style="color:var(--violet)">04</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Tonkin Consulting</div>
+    <div class="sidebar-item-sec">SA Civil Engineering Consultancy</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-dit-sa" onclick="showCompany('dit-sa')">
+  <span class="sidebar-idx" style="color:var(--violet)">05</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Dept for Infrastructure & Transport SA</div>
+    <div class="sidebar-item-sec">State Government</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-sa-water" onclick="showCompany('sa-water')">
+  <span class="sidebar-idx" style="color:var(--violet)">06</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">SA Water</div>
+    <div class="sidebar-item-sec">Government Infrastructure Owner</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-aecom" onclick="showCompany('aecom')">
+  <span class="sidebar-idx" style="color:var(--violet)">07</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">AECOM</div>
+    <div class="sidebar-item-sec">Global Engineering Consultancy</div>
+  </div>
+</div>
+      <div class="sidebar-section-label">Tier 2</div>
+      <div class="sidebar-item" id="sb-jacobs" onclick="showCompany('jacobs')">
+  <span class="sidebar-idx" style="color:var(--teal)">01</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Jacobs</div>
+    <div class="sidebar-item-sec">Global Engineering Consultancy</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-stantec" onclick="showCompany('stantec')">
+  <span class="sidebar-idx" style="color:var(--teal)">02</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Stantec</div>
+    <div class="sidebar-item-sec">Engineering Consultancy</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-lendlease" onclick="showCompany('lendlease')">
+  <span class="sidebar-idx" style="color:var(--teal)">03</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Lendlease</div>
+    <div class="sidebar-item-sec">Major Constructor</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-hansen" onclick="showCompany('hansen')">
+  <span class="sidebar-idx" style="color:var(--teal)">04</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Hansen Yuncken</div>
+    <div class="sidebar-item-sec">Adelaide-Based Major Builder</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-bae" onclick="showCompany('bae')">
+  <span class="sidebar-idx" style="color:var(--teal)">05</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">BAE Systems Australia</div>
+    <div class="sidebar-item-sec">Defence and Engineering</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-city-adl" onclick="showCompany('city-adl')">
+  <span class="sidebar-idx" style="color:var(--teal)">06</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">City of Adelaide</div>
+    <div class="sidebar-item-sec">Local Government Engineering</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-engenuity" onclick="showCompany('engenuity')">
+  <span class="sidebar-idx" style="color:var(--teal)">07</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Engenuity</div>
+    <div class="sidebar-item-sec">SA Civil Engineering Consultancy</div>
+  </div>
+</div>
+<div class="sidebar-item" id="sb-flinders" onclick="showCompany('flinders')">
+  <span class="sidebar-idx" style="color:var(--teal)">08</span>
+  <div class="sidebar-item-text">
+    <div class="sidebar-item-name">Flinders Port Holdings</div>
+    <div class="sidebar-item-sec">Port Infrastructure</div>
+  </div>
+</div>
+    </div>
+    <div id="co-detail" class="co-detail-pane">
+      <div id="detail-kimberley" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Warm Contact · Priority First</div>
+    <div class="detail-name">Kimberley Kampers</div>
+    <div class="detail-sector">Former Australian Employer · Ballina, NSW</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">30% cycle time reduction</span><span class="num-pill">60+ training sessions</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Engineering Manager</div><div class="detail-title-item">Senior Engineer</div><div class="detail-title-item">HR / Recruitment Contact</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">You worked here for over three years across two engineering roles , this is your strongest referral network in Australia. Reach out to your former manager or team lead and ask directly for a LinkedIn recommendation and an introduction to their SA engineering contacts.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-ghd" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">GHD</div>
+    <div class="detail-sector">Civil & Infrastructure Engineering Consultancy · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">30% assembly cycle time reduction</span><span class="num-pill">WHS Honours Thesis</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Civil Engineer</div><div class="detail-title-item">Engineering Draftsperson</div><div class="detail-title-item">Junior Design Engineer</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">GHD is one of the largest global engineering consultancies with a strong Adelaide office and consistent graduate intake in civil and infrastructure. Your AutoCAD documentation experience and WHS Honours thesis are both directly relevant to their project delivery and compliance work.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-wsp" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">WSP Australia</div>
+    <div class="detail-sector">Engineering, Technical Advisory & Sustainability · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Civil Engineer</span><span class="num-pill">Civil Draftsperson</span><span class="num-pill">Engineering Technician</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Civil Engineer</div><div class="detail-title-item">Civil Draftsperson</div><div class="detail-title-item">Engineering Technician</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">WSP has an active Adelaide presence and runs a graduate program across civil, structures, and environment. Your three years of Australian engineering documentation at Kimberley Kampers gives you more local context than most graduates they see at this level.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-aurecon" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">Aurecon</div>
+    <div class="detail-sector">Engineering and Infrastructure Consultancy · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Draftsperson</span><span class="num-pill">Engineering Support Officer</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Draftsperson</div><div class="detail-title-item">Engineering Support Officer</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">Aurecon runs consistent graduate recruitment in Adelaide across infrastructure, transport, and buildings. Your commissioning validation background and AutoCAD documentation experience from Kimberley Kampers are the angles to lead with here.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-tonkin" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">Tonkin Consulting</div>
+    <div class="detail-sector">SA-Based Civil Engineering Consultancy · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Civil Engineer</span><span class="num-pill">Civil Draftsperson</span><span class="num-pill">Engineering Technician</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Civil Engineer</div><div class="detail-title-item">Civil Draftsperson</div><div class="detail-title-item">Engineering Technician</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">Tonkin is one of South Australia's most active local civil engineering consultancies, with deep roots in Adelaide's infrastructure market. Being locally based makes them more accessible than global firms and their team size means graduates get real project exposure faster.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-dit-sa" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">Department for Infrastructure and Transport SA</div>
+    <div class="detail-sector">State Government Engineering · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Project Support Officer</span><span class="num-pill">Engineering Draftsperson</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Project Support Officer</div><div class="detail-title-item">Engineering Draftsperson</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">B</div>
+        <div class="detail-tmpl-name">Outcomes DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">DIT SA manages the state's road, freight, and transport infrastructure and runs a graduate engineering program. Your WHS Honours thesis on Australian construction safety regulation is directly relevant to a government engineering environment, and 491 visa holders have priority for SA-sponsored roles.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-sa-water" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">SA Water</div>
+    <div class="detail-sector">State Water and Wastewater Infrastructure · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Technical Officer</span><span class="num-pill">Asset Management Analyst</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Technical Officer</div><div class="detail-title-item">Asset Management Analyst</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">B</div>
+        <div class="detail-tmpl-name">Outcomes DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">SA Water manages billions of dollars of infrastructure assets across South Australia and takes on graduate engineers consistently. Your production data analysis, documentation, and commissioning experience give you a stronger operational grounding than most civil graduates they see.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-aecom" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--violet)">Tier 1</div>
+    <div class="detail-name">AECOM</div>
+    <div class="detail-sector">Global Engineering and Technical Advisory · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Civil Engineer</span><span class="num-pill">Engineering Draftsperson</span><span class="num-pill">Project Engineer</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Civil Engineer</div><div class="detail-title-item">Engineering Draftsperson</div><div class="detail-title-item">Project Engineer</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--violet)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--violet)">
+      <div class="detail-context-label" style="color:var(--violet)">Context</div>
+      <div class="detail-context-body">AECOM has a consistent Adelaide presence across transport, water, and environment projects. Your AutoCAD documentation output at Kimberley Kampers and your WHS Honours thesis are both directly applicable to AECOM's project delivery and safety-in-design requirements.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-jacobs" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">Jacobs</div>
+    <div class="detail-sector">Global Engineering and Technical Services · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Civil Draftsperson</span><span class="num-pill">Technical Support Engineer</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Civil Draftsperson</div><div class="detail-title-item">Technical Support Engineer</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">Jacobs operates in Adelaide across defence, infrastructure, and environment. Your production engineering background from Brakes India (TVS Group) is relevant to their industrial and infrastructure client base, and their graduate intake is consistent year-round.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-stantec" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">Stantec</div>
+    <div class="detail-sector">Engineering, Architecture and Environmental Advisory · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Civil Engineer</span><span class="num-pill">Draftsperson</span><span class="num-pill">Junior Project Engineer</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Civil Engineer</div><div class="detail-title-item">Draftsperson</div><div class="detail-title-item">Junior Project Engineer</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">Stantec has a growing Adelaide presence and takes on graduates across civil and environmental engineering. Your documentation and commissioning background makes you a stronger candidate than most graduates at entry level, and they recruit steadily outside the standard graduate round.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-lendlease" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">Lendlease</div>
+    <div class="detail-sector">Major Construction and Infrastructure · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Site Engineer</span><span class="num-pill">Engineering Cadet</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Site Engineer</div><div class="detail-title-item">Engineering Cadet</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">B</div>
+        <div class="detail-tmpl-name">Outcomes DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">Lendlease is active across Adelaide's major infrastructure pipeline and hires site-based engineering support. Your plant licences (skid steer, backhoe, excavator) and White Card mean you can go to site immediately, which removes a common barrier for graduate hiring in construction.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-hansen" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">Hansen Yuncken</div>
+    <div class="detail-sector">Adelaide-Based Major Builder and Contractor · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Site Engineer</span><span class="num-pill">Engineering Cadet</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Site Engineer</div><div class="detail-title-item">Engineering Cadet</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">B</div>
+        <div class="detail-tmpl-name">Outcomes DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">Hansen Yuncken is one of Adelaide's most established construction companies with a consistent presence on SA government and commercial projects. Your White Card, plant licences, and commissioning background mean you can operate on site from day one.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-bae" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">BAE Systems Australia</div>
+    <div class="detail-sector">Defence Shipbuilding and Engineering · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Manufacturing Engineer</span><span class="num-pill">Technical Documentation Specialist</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Manufacturing Engineer</div><div class="detail-title-item">Technical Documentation Specialist</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">A</div>
+        <div class="detail-tmpl-name">Primary DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">BAE Systems operates the Hunter Class Frigate build program in Adelaide, creating consistent demand for engineers who understand production documentation, manufacturing processes, and quality systems. Your IATF 16949, control plan, and SOP work at Brakes India is directly applicable.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-city-adl" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">City of Adelaide</div>
+    <div class="detail-sector">Local Government Infrastructure and Engineering · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Civil Engineering Officer</span><span class="num-pill">Engineering Technician</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Civil Engineering Officer</div><div class="detail-title-item">Engineering Technician</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">B</div>
+        <div class="detail-tmpl-name">Outcomes DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">The City of Adelaide manages roads, drainage, parks, and public infrastructure across the CBD and inner suburbs. Local government roles are accessible for 485 visa holders, and your WHS thesis and civil engineering Honours are both directly relevant to their engineering functions.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-engenuity" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">Engenuity Civil & Structural Engineers</div>
+    <div class="detail-sector">SA Civil and Structural Engineering Consultancy · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Civil Engineer</span><span class="num-pill">Draftsperson</span><span class="num-pill">Engineering Technician</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Civil Engineer</div><div class="detail-title-item">Draftsperson</div><div class="detail-title-item">Engineering Technician</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">C</div>
+        <div class="detail-tmpl-name">Peer Connect</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">Engenuity is a smaller Adelaide-based civil and structural consultancy. Boutique firms like this move faster on hiring decisions and give graduates broader exposure than larger organisations. Use Template C to connect with a senior engineer or principal first.</div>
+    </div>
+  </div>
+</div>
+<div id="detail-flinders" class="co-detail-view">
+  <div class="detail-inner">
+    <div class="detail-eyebrow" style="color:var(--teal)">Tier 2</div>
+    <div class="detail-name">Flinders Port Holdings</div>
+    <div class="detail-sector">Port Infrastructure and Operations · Adelaide, SA</div>
+    <div class="detail-hr"></div>
+    <div class="detail-nums"><span class="num-pill">Graduate Engineer</span><span class="num-pill">Asset Engineer</span><span class="num-pill">Technical Services Officer</span></div>
+    <div class="detail-cols">
+      <div class="detail-col">
+        <div class="detail-col-label">Find on LinkedIn</div><div class="detail-title-item">Graduate Engineer</div><div class="detail-title-item">Asset Engineer</div><div class="detail-title-item">Technical Services Officer</div>
+      </div>
+      <div class="detail-col">
+        <div class="detail-col-label">Use Template</div>
+        <div class="detail-tmpl-letter" style="color:var(--teal)">B</div>
+        <div class="detail-tmpl-name">Outcomes DM</div>
+      </div>
+    </div>
+    <div class="detail-context" style="border-top:3px solid var(--teal)">
+      <div class="detail-context-label" style="color:var(--teal)">Context</div>
+      <div class="detail-context-body">Flinders Port manages South Australia's key freight ports and has consistent demand for engineers with documentation, asset management, and operations experience. Your production engineering and commissioning background applies well to an asset-heavy operational environment.</div>
+    </div>
+  </div>
+</div>
+    </div>
+  </div>
+
+  <div id="panel-scripts" class="panel">
+    <div class="scripts-head">
+      <div class="scripts-head-title">Approved <em>Scripts</em></div>
+      <div class="scripts-head-sub">Connection note is always pinned at the top. Select a template below.</div>
+      <div class="tmpl-choices">
+        <div class="tmpl-choice active" id="choice-A" onclick="switchTemplate('A',this)">
+          <div class="tmpl-choice-letter">A</div>
+          <div class="tmpl-choice-name">Primary DM</div>
+          <div class="tmpl-choice-for">Engineering Manager · Team Lead · Consultancy Principal</div>
+        </div>
+        <div class="tmpl-choice" id="choice-B" onclick="switchTemplate('B',this)">
+          <div class="tmpl-choice-letter">B</div>
+          <div class="tmpl-choice-name">Outcomes DM</div>
+          <div class="tmpl-choice-for">HR · Graduate Programs · Government TA</div>
+        </div>
+        <div class="tmpl-choice" id="choice-C" onclick="switchTemplate('C',this)">
+          <div class="tmpl-choice-letter">C</div>
+          <div class="tmpl-choice-name">Peer Connect</div>
+          <div class="tmpl-choice-for">Junior Engineer · Draftsperson · No Job Ask</div>
+        </div>
+      </div>
+    </div>
+    <div class="scripts-body">
+      <div class="conn-note-strip">
+        <div class="conn-note-left">
+          <div class="conn-note-label">Connection Note , Always Send First</div>
+          <div class="conn-note-chars">240 characters &middot; send before any DM</div>
+          <div class="conn-note-text" id="conn-note-text">Hi [First Name], I am a Civil Engineering Honours graduate now based in Adelaide, with AutoCAD experience from three years at Kimberley Kampers and a WHS Honours thesis on construction safety. I follow [Company]'s work and would like to connect.</div>
+        </div>
+        <button class="copy-btn" id="btn-conn" onclick="copyEl('conn-note-text','btn-conn')">Copy</button>
+      </div>
+
+      <div id="tmpl-panel-A" class="tmpl-panel active">
+        <div class="tmpl-panel-head">
+          <span class="tmpl-panel-label">Template A &middot; Primary DM</span>
+          <span class="tmpl-panel-for">Engineering Manager, Team Lead, or Principal at a civil consultancy</span>
+        </div>
+        <div class="tmpl-panel-body" id="tmpl-body-A">Hi [First Name],
+
+Most graduate engineers I've spoken to hand off at the drawing stage. I tend to stay through commissioning.
+
+I'm a Civil Engineering Honours graduate from Southern Cross University, now based in Adelaide. I spent three years at Kimberley Kampers in NSW producing AutoCAD engineering drawings, schematics, and technical documentation, including a platform-wide electrical conversion from 12V to 48V. Before Australia, I spent five years at Brakes India (TVS Group) where I rebuilt a caliper brake assembly line from scratch , rebalanced the stations, designed the fixtures, ran continuous commissioning trials, and cut cycle time from 30 to 21 seconds per unit while improving quality by 2.8%.
+
+My Honours thesis investigated Work Health and Safety in civil construction, comparing Australian, English and European regulatory frameworks.
+
+I hold a White Card and plant licences (skid steer, backhoe, excavator) and I'm available to start immediately on a 485 visa with full working rights. I'd value the chance to connect and learn more about [Company]'s team.
+
+Parth</div>
+        <div class="tmpl-panel-footer">
+          <span class="tmpl-wc">~145 words</span>
+          <button class="copy-btn" id="btn-A" onclick="copyEl('tmpl-body-A','btn-A')">Copy Template A</button>
+        </div>
+      </div>
+
+      <div id="tmpl-panel-B" class="tmpl-panel">
+        <div class="tmpl-panel-head">
+          <span class="tmpl-panel-label">Template B &middot; Outcomes DM</span>
+          <span class="tmpl-panel-for">HR, Graduate Programs, or Talent Acquisition at government or enterprise</span>
+        </div>
+        <div class="tmpl-panel-body" id="tmpl-body-B">Hi [First Name],
+
+I am a Civil Engineering Honours graduate from Southern Cross University, recently relocated to Adelaide, and I am looking for a graduate civil engineering or drafting role.
+
+My background covers three years of AutoCAD engineering drawings and technical documentation at Kimberley Kampers in NSW, five years of production engineering and line commissioning at Brakes India in India, and an Honours thesis on Work Health and Safety in civil construction comparing regulatory frameworks across Australia, England and Europe.
+
+I hold a White Card, HR licence, and plant licences covering skid steer, backhoe, and excavator. I'm on a 485 visa with full working rights and I am available to start immediately.
+
+Does [Company] run a graduate program or have any openings I'd be suited for?
+
+Parth</div>
+        <div class="tmpl-panel-footer">
+          <span class="tmpl-wc">~120 words</span>
+          <button class="copy-btn" id="btn-B" onclick="copyEl('tmpl-body-B','btn-B')">Copy Template B</button>
+        </div>
+      </div>
+
+      <div id="tmpl-panel-C" class="tmpl-panel">
+        <div class="tmpl-panel-head">
+          <span class="tmpl-panel-label">Template C &middot; Peer Connect</span>
+          <span class="tmpl-panel-for">Junior engineer, draftsperson, or Adelaide engineering contact , no job ask</span>
+        </div>
+        <div class="tmpl-panel-body" id="tmpl-body-C">Hi [First Name],
+
+I'm a Civil Engineering Honours graduate who recently moved to Adelaide and I'm trying to build out my local engineering network. I worked as a draftsperson and engineer at Kimberley Kampers in NSW for three years and I'm now looking for my first civil engineering role in SA.
+
+I noticed you work in the engineering space in Adelaide and thought it would be good to connect. Not reaching out about anything specific, just trying to get a better feel for the local market.
+
+Parth</div>
+        <div class="tmpl-panel-footer">
+          <span class="tmpl-wc">~80 words</span>
+          <button class="copy-btn" id="btn-C" onclick="copyEl('tmpl-body-C','btn-C')">Copy Template C</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-replies" class="panel" style="flex-direction:column;overflow:hidden;">
+    <div class="replies-scroll">
+      <div class="reply-card">
+        <div class="reply-head">
+          <span class="reply-num">Scenario 01</span>
+          <span class="reply-situation">They ask for your resume or portfolio</span>
+        </div>
+        <div class="reply-body" id="reply-body-1">Thanks for getting back to me. Attaching my resume here , it covers the Kimberley Kampers drafting work, the Brakes India commissioning background, and my Honours thesis on WHS in construction. Happy to jump on a call whenever suits you.</div>
+        <div class="reply-footer"><button class="copy-btn" id="btn-r1" onclick="copyEl('reply-body-1','btn-r1')">Copy Reply</button></div>
+      </div>
+      <div class="reply-card">
+        <div class="reply-head">
+          <span class="reply-num">Scenario 02</span>
+          <span class="reply-situation">They say nothing is available right now</span>
+        </div>
+        <div class="reply-body" id="reply-body-2">Completely understood. If a graduate or drafting role comes up I would really appreciate being kept in mind. I am on a 485 with full work rights and I'm actively building my Adelaide network in the meantime. Thanks for taking the time.</div>
+        <div class="reply-footer"><button class="copy-btn" id="btn-r2" onclick="copyEl('reply-body-2','btn-r2')">Copy Reply</button></div>
+      </div>
+      <div class="reply-card">
+        <div class="reply-head">
+          <span class="reply-num">Scenario 03</span>
+          <span class="reply-situation">Good exchange then silence for 7 or more days</span>
+        </div>
+        <div class="reply-body" id="reply-body-3">Hi [First Name], following up on where we left things. I am still actively looking for a civil engineering or drafting role in Adelaide and would welcome the chance to continue the conversation when you have a moment.</div>
+        <div class="reply-footer"><button class="copy-btn" id="btn-r3" onclick="copyEl('reply-body-3','btn-r3')">Copy Reply</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-warmup" class="panel" style="flex:1;min-height:0;overflow-y:auto;padding:28px 32px 48px;">
+    <div class="warmup-grid">
+      <div class="warmup-card">
+        <div class="warmup-card-head"><span class="warmup-card-title">What to Comment On</span></div>
+        <div class="warmup-card-body">
+          <div class="warmup-dot-item"><span class="warmup-dot"></span>SA infrastructure project updates , North-South Corridor, Torrens to Darlington, new road and rail delivery in Adelaide</div>
+          <div class="warmup-dot-item"><span class="warmup-dot"></span>Graduate engineering hiring posts and early-career pathway discussions from Adelaide consultancies and government agencies</div>
+          <div class="warmup-dot-item"><span class="warmup-dot"></span>AutoCAD, Civil 3D, and drafting workflow posts from Adelaide engineers and draftspeople</div>
+          <div class="warmup-dot-item"><span class="warmup-dot"></span>WHS and construction safety posts relevant to the SA WHS Regulations update effective 1 July 2026</div>
+          <div class="warmup-dot-item"><span class="warmup-dot"></span>Engineering culture, commissioning, and project delivery posts from GHD, Aurecon, WSP, and Tonkin Consulting leaders</div>
+        </div>
+      </div>
+      <div class="warmup-card">
+        <div class="warmup-card-head"><span class="warmup-card-title">How to Find These Posts</span></div>
+        <div class="warmup-card-body">
+          <div class="kw-row"><span class="kw-text">civil engineering graduate Adelaide South Australia</span><button class="copy-btn" onclick="copyKw(this,'civil engineering graduate Adelaide South Australia')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">engineering draftsperson AutoCAD Adelaide</span><button class="copy-btn" onclick="copyKw(this,'engineering draftsperson AutoCAD Adelaide')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">SA infrastructure North-South Corridor engineering</span><button class="copy-btn" onclick="copyKw(this,'SA infrastructure North-South Corridor engineering')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">WHS construction safety South Australia 2026</span><button class="copy-btn" onclick="copyKw(this,'WHS construction safety South Australia 2026')">Copy</button></div>
+          <div class="kw-row"><span class="kw-text">graduate engineer hiring Adelaide consultancy</span><button class="copy-btn" onclick="copyKw(this,'graduate engineer hiring Adelaide consultancy')">Copy</button></div>
+        </div>
+      </div>
+      <div class="warmup-card">
+        <div class="warmup-card-head"><span class="warmup-card-title">Good vs Bad Comment</span></div>
+        <div class="warmup-card-body">
+          <div class="compare-grid">
+            <div>
+              <div class="compare-col-label" style="color:var(--teal)">Write this</div>
+              <div class="compare-good">The gap between issuing a drawing and watching it work on site is usually where the most useful engineering knowledge sits. The trial-and-error at commissioning, adjusting and re-measuring between runs, rarely makes it back into any document, but it shapes how you approach the next design.</div>
+            </div>
+            <div>
+              <div class="compare-col-label" style="color:var(--red)">Not this</div>
+              <div class="compare-bad">Great post! This is so relevant to the engineering industry right now. Really important points raised here. Looking forward to seeing more content like this!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="warmup-card">
+        <div class="warmup-card-head">
+          <span class="warmup-card-title">AI Comment Prompt</span>
+          <button class="copy-btn" id="btn-ai" onclick="copyEl('ai-prompt-text','btn-ai')">Copy Prompt</button>
+        </div>
+        <div class="warmup-card-body">
+          <div class="ai-prompt-block" id="ai-prompt-text">You are writing LinkedIn comments for Parth Patel, a Civil Engineering Honours graduate in Adelaide. His background: five years at Brakes India (TVS Group) as an engineering trainee rebuilding production lines through hands-on commissioning (cut assembly time 30%, 2.8% quality improvement over six months, 1.2% fatigue reduction, 60+ technical training sessions rebuilt for COVID virtual delivery), plus three years at Kimberley Kampers producing AutoCAD engineering drawings and technical documentation including a 12V-to-48V electrical platform conversion. His Honours thesis compared WHS construction safety frameworks across Australia, England and Europe. His voice is direct, grounded, and practical , he writes from what actually happens on a line or a site during commissioning, not from textbooks. Write comments under 60 words. Reference something specific from the post or from real commissioning, drafting, or WHS work. Never compliment the author or use filler. Add a specific observation or end with a genuine question. Write as someone who has watched a drawing fail in commissioning and had to fix it before the next trial run.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => { p.classList.remove('active'); p.style.display='none'; });
+  el.classList.add('active');
+  const panel = document.getElementById('panel-' + tab);
+  panel.classList.add('active');
+  if (tab==='companies') panel.style.display='flex';
+  else if (tab==='scripts') { panel.style.display='flex'; panel.style.flexDirection='column'; }
+  else if (tab==='replies') { panel.style.display='flex'; panel.style.flexDirection='column'; }
+  else panel.style.display='flex';
+}
+function showCompany(slug) {
+  document.querySelectorAll('.co-detail-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item,.sidebar-featured').forEach(i => i.classList.remove('active'));
+  document.getElementById('detail-' + slug).classList.add('active');
+  document.getElementById('sb-' + slug).classList.add('active');
+  document.getElementById('co-detail').scrollTop = 0;
+}
+function switchTemplate(id, el) {
+  document.querySelectorAll('.tmpl-choice').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tmpl-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tmpl-panel-' + id).classList.add('active');
+}
+function copyEl(bodyId, btnId) {
+  const text = document.getElementById(bodyId).textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById(btnId);
+    const orig = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+function copyKw(el, text) {
+  navigator.clipboard.writeText(text);
+  const orig = el.textContent;
+  el.textContent = 'Done';
+  setTimeout(() => { el.textContent = orig; }, 1500);
+}
+showCompany('kimberley');
+</script>
+</body>
+</html>
